@@ -18,7 +18,7 @@ PHASE 0: SUPER EASY START (NO DOCKER, JUST HELLO-WORLD & PORTS)
 [x] [SET-03] Build one tiny "hello world" service on port 8081 with GET /health returning {"status":"ok"} and print how to start it in 1 command.
 [x] [SET-04] Build a tiny gateway/router on port 8000 that forwards a test request to port 8081 and returns the response.
 [x] [SET-05] Create a simple /web-ui/index.html page that opens in any browser and calls GET /health through port 8000.
-[ ] [SET-06] Add a start-all helper script (start-local.sh or start-local.bat) that launches running services in separate terminal windows/processes.
+[x] [SET-06] Add a start-all helper script (start-local.sh or start-local.bat) that launches running services in separate terminal windows/processes.
 
 --------------------------------------------------------------------------------
 PHASE 1: IDENTITY & ADMIN RULES

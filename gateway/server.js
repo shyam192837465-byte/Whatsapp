@@ -14,10 +14,6 @@ const server = http.createServer(async (req, res) => {
   // By default, forward the exact same path the user asked for (like "/health").
   let targetPath = req.url;
 
-  // If someone visits "/test", change the path to "/" before forwarding to port 8081.
-  if (req.url === "/test") {
-    targetPath = "/";
-  }
 
   try {
     // Forward the request to port 8081 and wait for its response.
