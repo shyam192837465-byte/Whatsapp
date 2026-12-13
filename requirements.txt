@@ -1,0 +1,57 @@
+================================================================================
+PROJECT: Whats_app
+PLATFORM: Web Application (Desktop & Mobile Browser Responsive)
+ARCHITECTURE: 18 Mini-Microservices + 1 API Gateway (Run Directly Locally, No Docker)
+================================================================================
+
+1. CORE GOAL & LEARNING OBJECTIVES
+- Build a simple, working web MVP where friend groups plan and coordinate in one place.
+- Start super easy: run services directly in terminals on localhost without Docker.
+- Practice true microservice separation (18 small, single-purpose services).
+- Practice real company Git workflows: short-lived branches, Pull Requests (PRs),
+  peer code reviews, and atomic commits updating todo.txt.
+- Open task board: anyone on the team can pick any unstarted task in any stack.
+
+2. MINI-MICROSERVICES CATALOG (18 SERVICES)
+
+[Identity & Admin Rules]
+  1. register-service          (Port 8081): Sign-up, age check against rule-config-service.
+  2. login-service             (Port 8082): Credential verification, token/auth check.
+  3. profile-service           (Port 8083): Read/update user display name, age, region/org tag.
+  4. rule-config-service       (Port 8084): Live min/max group size, age limits, image/call limits.
+  5. feature-flag-service      (Port 8085): Live on/off switches for location, photos, expenses, calls.
+  6. report-service            (Port 8086): Submit and review user/group abuse reports.
+
+[Groups & Events]
+  7. group-crud-service        (Port 8087): Create group, view group details, transfer ownership.
+  8. membership-service        (Port 8088): Invite links, join/leave, remove member, enforce size/age rules.
+  9. event-service             (Port 8089): Create and list group events (title, time, place).
+ 10. rsvp-service              (Port 8090): Record yes/no/maybe RSVPs and trigger event reminders.
+
+[Expenses & Settlements]
+ 11. expense-service           (Port 8091): Add expenses (equal, exact amount, percentage) in integer paise/cents.
+ 12. settlement-service        (Port 8092): Calculate net balances ("who owes whom"), simplify debts, mark settled.
+
+[Location, Media & Calls]
+ 13. live-location-service     (Port 8093): Time-bound live coordinates stream & stop-sharing.
+ 14. pin-location-service      (Port 8094): Share, view, and clear one-time map pins.
+ 15. image-upload-service      (Port 8095): Upload photo, check max size via rule-config-service, save file.
+ 16. album-service             (Port 8096): Generate thumbnails, list group album, download photo.
+ 17. call-room-service         (Port 8097): Create/join/leave call room, enforce max participants/duration.
+ 18. ring-notification-service (Port 8098): Send live incoming-call ringing & event alerts.
+
+3. NON-NEGOTIABLE SYSTEM RULES
+- Easy Local Start: Every service runs directly via its normal run command on its own port (no Docker required).
+- Server-Side Rule Enforcement: Age, group size, file size, participant count, and feature-flag checks happen on the backend, never only in the browser.
+- Dynamic Rules Without Restart: Updating a rule or feature flag takes effect immediately on the next request without restarting services.
+- Exact Financial Math: Store and split expenses as integers (paise/cents) so splits always add up to the exact total.
+- Simple Web UI: Plain, working web pages—focus on clean API integration over fancy design.
+
+4. LIVE DEMO FLOW (END-TO-END ACCEPTANCE)
+- Two users on separate browser windows/tabs register and log in.
+- User A creates a group; User B joins via invite link.
+- Both share a map pin / live location and upload a photo to the group album.
+- User A logs an expense split between both; User B views balance and settles up.
+- User A creates an event; User B RSVPs "Yes".
+- User A starts a group call; User B gets a ringing alert and joins.
+- Admin lowers max group size or disables a feature -> next user action is immediately blocked by the server.
