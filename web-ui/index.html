@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Whats_app Health Check</title>
+
+  <!-- Simple styles so the page looks clean on desktop and mobile -->
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 20px;
+      text-align: center;
+    }
+    .box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    button {
+      padding: 10px 18px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    pre {
+      background: #f5f5f5;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: left;
+    }
+  </style>
+
+  <!-- Load React 18 and Babel from CDN so no npm install or build step is needed -->
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+<body>
+  <!-- React renders our app inside this div -->
+  <div id="root">Loading...</div>
+
+  <!-- "type=text/babel" lets us write simple React JSX directly in this HTML file -->
+  <script type="text/babel">
+    // Grab useState and useEffect from React.
+    const { useState, useEffect } = React;
+
+    function App() {
+      // "result" holds the message/JSON shown on screen.
+      const [result, setResult] = useState("Checking...");
+
+      // Calls GET /health through the API Gateway on port 8000.
+      async function checkHealth() {
+        setResult("Checking...");
+
+        try {
+          // Send a GET request to port 8000 (which forwards it to port 8081).
+          const response = await fetch("http://localhost:8000/health");
+          const data = await response.json();
+
+          // Show the HTTP status code and JSON response nicely on the page.
+          setResult("HTTP " + response.status + "\n" + JSON.stringify(data, null, 2));
+        } catch (error) {
+          // Show a clear error if the gateway on port 8000 is not running.
+          setResult("Error: Could not reach http://localhost:8000/health");
+        }
+      }
+
+      // Run checkHealth() once automatically when the page opens.
+      useEffect(() => {
+        checkHealth();
+      }, []);
+
+      // What React draws on the page:
+      return (
+        <div className="box">
+          <h1>Whats_app Health Check</h1>
+          <p>Calling <code>GET http://localhost:8000/health</code></p>
+
+          <button onClick={checkHealth}>Check Health</button>
+
+          <pre>{result}</pre>
+        </div>
+      );
+    }
+
+    // Mount our App component inside <div id="root">.
+    const root = ReactDOM.createRoot(document.getElementById("root"));
+    root.render(<App />);
+  </script>
+</body>
+</html>
