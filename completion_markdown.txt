@@ -23,8 +23,8 @@ PHASE 0: SUPER EASY START (NO DOCKER, JUST HELLO-WORLD & PORTS)
 --------------------------------------------------------------------------------
 PHASE 1: IDENTITY & ADMIN RULES
 --------------------------------------------------------------------------------
-[ ] [REG-01] register-service (8081): Build POST /api/register (name, email, password, age, region) and store users (DB or local JSON/file).
-[ ] [REG-02] register-service (8081): Call rule-config-service (8084) before saving to reject users outside min/max registration age.
+[x] [REG-01] register-service (8081): Build POST /api/register (name, email, password, age, region) and store users (DB or local JSON/file).
+[x] [REG-02] register-service (8081): Call rule-config-service (8084) before saving to reject users outside min/max registration age.
 [ ] [LOG-01] login-service (8082): Build POST /api/login checking credentials and returning a token/session payload.
 [ ] [LOG-02] login-service (8082): Build GET /api/login/verify so other services can check if a token is valid.
 [ ] [PRF-01] profile-service (8083): Build GET /api/profile/me and PUT /api/profile/me to read/update display name and region.

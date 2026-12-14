@@ -1,0 +1,5 @@
+target/
+.idea/
+*.iml
+services/register-service/data/
+services/register-service/target/
