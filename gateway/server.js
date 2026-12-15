@@ -1,48 +1,36 @@
+// Load Node.js's built-in "http" module to create the gateway server.
 import http from "http";
 
+// Port 8000 is the gateway; port 8081 is our register-service.
 const GATEWAY_PORT = 8000;
 const SERVICE_URL = "http://localhost:8081";
 
+// Create the gateway server. "async" lets us use "await fetch(...)" to forward requests.
 const server = http.createServer(async (req, res) => {
+  // Allow browser pages (like web-ui/index.html) to call this gateway.
   res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Content-Type", "application/json");
 
-  // Handle browser CORS preflight requests
-  if (req.method === "OPTIONS") {
-    res.statusCode = 204;
-    res.end();
-    return;
-  }
+  // By default, forward the exact same path the user asked for (like "/health").
+  let targetPath = req.url;
 
-  // Read incoming request body for POST/PUT requests
-  const chunks = [];
-  for await (const chunk of req) {
-    chunks.push(chunk);
-  }
-  const body = chunks.length > 0 ? Buffer.concat(chunks).toString() : undefined;
 
   try {
-    const fetchOptions = {
-      method: req.method,
-      headers: { "Content-Type": "application/json" },
-    };
-    if (body && req.method !== "GET" && req.method !== "HEAD") {
-      fetchOptions.body = body;
-    }
-
-    const reply = await fetch(SERVICE_URL + req.url, fetchOptions);
+    // Forward the request to port 8081 and wait for its response.
+    const reply = await fetch(SERVICE_URL + targetPath);
     const data = await reply.text();
 
+    // Send port 8081's status code (like 200 or 404) and body back to the caller.
     res.statusCode = reply.status;
     res.end(data);
   } catch (error) {
+    // If port 8081 is turned off, return a 502 error instead of crashing the gateway.
     res.statusCode = 502;
     res.end(JSON.stringify({ error: "Could not reach service on port 8081" }));
   }
 });
 
+// Start listening for requests on port 8000.
 server.listen(GATEWAY_PORT, () => {
   console.log("Gateway running on http://localhost:8000");
   console.log("Forwarding requests to http://localhost:8081");

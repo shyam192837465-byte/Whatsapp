@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.client.RestClient;
+
 
 import lombok.RequiredArgsConstructor;
 
@@ -24,7 +24,6 @@ import lombok.RequiredArgsConstructor;
 public class RegisterController {
     
     private final BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-    private final RestClient restClient = RestClient.create("http://localhost:8084");
     private final UserRepository userRepository;
 
     @GetMapping("/health")
@@ -34,22 +33,7 @@ public class RegisterController {
 
     @PostMapping("/api/register")
     public ResponseEntity<?> registerUser(@Valid @RequestBody RegisterRequest req){
-        RuleConfigResponse rules;
-        try{
-            rules=restClient.get()
-            .uri("/api/rules")
-            .retrieve()
-            .body(RuleConfigResponse.class);
-        }catch(Exception e){
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("error","Rule config Service"));
-        }
-        if(rules==null||rules.getMinAge()==null||rules.getMaxAge()==null){
-            return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(Map.of("error","Invalid rule config"));
-        }
-        if(req.getAge()<rules.getMinAge()||req.getAge()>rules.getMaxAge()){
-            return ResponseEntity.badRequest().body(Map.of("error", "Age must be between " + rules.getMinAge() + " and " + rules.getMaxAge()));
-        }
-
+        
         String normalizedEmail = req.getEmail().trim().toLowerCase();
         if(userRepository.findByEmail(normalizedEmail).isPresent()){
             return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error","Email already exists"));
@@ -60,7 +44,7 @@ public class RegisterController {
         User user = User.builder()
                     .name(req.getName().trim())
                     .email(req.getEmail().trim())
-                    .password(req.getPassword())
+                    .password(hashed)
                     .age(req.getAge())
                     .region(req.getRegion().trim())
                     .build();
