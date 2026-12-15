@@ -1,95 +1,103 @@
 ================================================================================
-CIRCLEUP — 18 MINI-MICROSERVICES OPEN TASK BOARD (todo.txt)
+CIRCLEUP — 18 MINI-MICROSERVICES ROADMAP (START FROM BASIC)
 ================================================================================
-HOW TO PICK & COMPLETE ANY TASK (NO DOCKER NEEDED):
-1. Pick any open [ ] task below and mention it in team chat so nobody duplicates it.
+HOW TO WORK ON ANY TASK (NO DOCKER NEEDED):
+1. Pick one small [ ] task below (start from Level 1 and move step by step).
 2. git checkout main && git pull origin main
 3. git checkout -b feat/<task-id>-<short-name>
-4. Run the service locally in a terminal, test it in browser or curl/Postman, and understand the code.
+4. Run the service locally, test it in browser (http://localhost:8000) or PowerShell.
 5. Mark [x] below with (@yourname, YYYY-MM-DD) in the SAME commit as your code.
 6. Push branch -> Open Pull Request -> 1 teammate reviews & merges into main.
 ================================================================================
 
 --------------------------------------------------------------------------------
-PHASE 0: SUPER EASY START (NO DOCKER, JUST HELLO-WORLD & PORTS)
+LEVEL 0: BASIC SETUP & HELLO WORLD (DONE!)
 --------------------------------------------------------------------------------
-[x] [SET-01] Create Git repo with folders: /gateway, /services, /web-ui, plus README.md, requirements.txt, and todo.txt.
-[x] [SET-02] Write a 1-page /docs/ports.md listing ports 8081–8098 for all 18 services and port 8000 for the gateway.
-[x] [SET-03] Build one tiny "hello world" service on port 8081 with GET /health returning {"status":"ok"} and print how to start it in 1 command.
-[x] [SET-04] Build a tiny gateway/router on port 8000 that forwards a test request to port 8081 and returns the response.
-[x] [SET-05] Create a simple /web-ui/index.html page that opens in any browser and calls GET /health through port 8000.
-[x] [SET-06] Add a start-all helper script (start-local.sh or start-local.bat) that launches running services in separate terminal windows/processes.
+[x] [SET-01] Create repo folders (/docs, /gateway, /services, /web-ui) + README.md & requirements.txt.
+[x] [SET-02] Write 1-page /docs/ports.md listing port 8000 (gateway) and ports 8081–8098 (18 services).
+[x] [SET-03] Build a simple service on port 8081 with GET /health returning {"status":"ok"}.
+[x] [SET-04] Build a simple Node.js gateway on port 8000 forwarding requests to port 8081.
+[x] [SET-05] Build /web-ui/index.html in simple React and serve it through http://localhost:8000.
+[x] [SET-06] Add start-local.py to start and stop local servers in 1 command.
 
 --------------------------------------------------------------------------------
-PHASE 1: IDENTITY & ADMIN RULES
+LEVEL 1: POLISH YOUR FIRST SERVICE & GATEWAY (YOUR CURRENT STEP)
 --------------------------------------------------------------------------------
-[x] [REG-01] register-service (8081): Build POST /api/register (name, email, password, age, region) and store users (DB or local JSON/file).
-[x] [REG-02] register-service (8081): Call rule-config-service (8084) before saving to reject users outside min/max registration age.
-[ ] [LOG-01] login-service (8082): Build POST /api/login checking credentials and returning a token/session payload.
+[x] [REG-01] register-service (8081): Build POST /api/register (name, email, password, age, region) saved in H2 DB.
+[ ] [BAS-01] register-service (8081): Save normalizedEmail (lowercase) in RegisterController.java so duplicate checks always match.
+[ ] [BAS-02] gateway (8000): Add GET /health on gateway, return 404 JSON for unknown routes, and route by /api/* prefix.
+[ ] [BAS-03] register-service (8081): Add a simple GET /api/register/count (or list without passwords) to confirm saved users easily.
+
+--------------------------------------------------------------------------------
+LEVEL 2: BASIC LOGIN & PROFILE (ONE SMALL SERVICE AT A TIME)
+--------------------------------------------------------------------------------
+[ ] [LOG-01] login-service (8082): Build GET /health and POST /api/login (check email & password, return simple token).
 [ ] [LOG-02] login-service (8082): Build GET /api/login/verify so other services can check if a token is valid.
-[ ] [PRF-01] profile-service (8083): Build GET /api/profile/me and PUT /api/profile/me to read/update display name and region.
+[ ] [PRF-01] profile-service (8083): Build GET /api/profile/me and PUT /api/profile/me to view/update name and region.
+[ ] [UI-01A] Web UI + Gateway: Route /api/login (8082) and /api/profile (8083) in gateway; add Login & Profile tabs in web-ui.
+
+--------------------------------------------------------------------------------
+LEVEL 3: DYNAMIC ADMIN RULES & FLAGS (NO RESTART NEEDED)
+--------------------------------------------------------------------------------
 [ ] [RUL-01] rule-config-service (8084): Build GET & PUT /api/rules (minGroupSize, maxGroupSize, minAge, maxAge, maxImageMB, maxCallUsers).
+[ ] [REG-02] register-service (8081): Call rule-config-service (8084) before saving to reject users outside minAge/maxAge.
 [ ] [FLG-01] feature-flag-service (8085): Build GET & PUT /api/flags (locationEnabled, photosEnabled, expensesEnabled, callsEnabled, eventsEnabled).
 [ ] [REP-01] report-service (8086): Build POST /api/reports (submit report) and GET /api/reports (list/resolve reports).
-[ ] [UI-01]  Web UI: Add Register, Login, and Admin Rules/Flags/Reports sections talking to ports 8081–8086 via port 8000.
+[ ] [UI-01B] Web UI + Gateway: Route ports 8084–8086 in gateway; add simple Admin Rules, Flags, and Reports controls in web-ui.
 
 --------------------------------------------------------------------------------
-PHASE 2: GROUPS & MEMBERSHIPS
+LEVEL 4: GROUPS & MEMBERSHIPS
 --------------------------------------------------------------------------------
 [ ] [GRP-01] group-crud-service (8087): Build POST /api/groups (create group) and GET /api/groups/:id (view group).
 [ ] [GRP-02] group-crud-service (8087): Build POST /api/groups/:id/transfer to transfer group ownership to another member.
-[ ] [MEM-01] membership-service (8088): Build POST /api/members/invite (create invite code/link) and POST /api/members/join.
+[ ] [MEM-01] membership-service (8088): Build POST /api/members/invite (invite link/code) and POST /api/members/join.
 [ ] [MEM-02] membership-service (8088): Check rule-config-service (8084) for maxGroupSize and age rules on every join.
 [ ] [MEM-03] membership-service (8088): Build DELETE /api/members/:groupId/:userId (leave group or owner removes member).
-[ ] [UI-02]  Web UI: Add Create Group, Invite Link/Join, and Member List with Leave/Remove buttons.
+[ ] [UI-02]  Web UI: Add Create Group, Join by Invite, and Member List with Leave/Remove buttons.
 
 --------------------------------------------------------------------------------
-PHASE 3: EVENTS & RSVPS
+LEVEL 5: EVENTS & RSVPS
 --------------------------------------------------------------------------------
-[ ] [EVT-01] event-service (8089): Check feature-flag-service (8085) for eventsEnabled; build POST & GET /api/events/:groupId.
+[ ] [EVT-01] event-service (8089): Check eventsEnabled flag (8085); build POST & GET /api/events/:groupId.
 [ ] [RSV-01] rsvp-service (8090): Build POST /api/rsvp (yes/no/maybe) and GET /api/rsvp/:eventId summary counts.
-[ ] [RSV-02] rsvp-service (8090): Call ring-notification-service (8098) when notifying the group about an event.
 [ ] [UI-03]  Web UI: Add Events list, Create Event form, and Yes/No/Maybe RSVP buttons.
 
 --------------------------------------------------------------------------------
-PHASE 4: EXPENSES & SETTLEMENTS
+LEVEL 6: EXPENSES & SETTLEMENTS (START WITH EQUAL SPLIT FIRST)
 --------------------------------------------------------------------------------
-[ ] [EXP-01] expense-service (8091): Check expensesEnabled flag; build POST /api/expenses with EQUAL split in integer paise/cents.
-[ ] [EXP-02] expense-service (8091): Add EXACT AMOUNT and PERCENTAGE split modes (ensure split sum equals exact total).
+[ ] [EXP-01] expense-service (8091): Check expensesEnabled flag (8085); build POST /api/expenses with EQUAL split in integer paise/cents.
+[ ] [EXP-02] expense-service (8091): Add EXACT AMOUNT and PERCENTAGE split modes (split sum must equal exact total).
 [ ] [EXP-03] expense-service (8091): Build GET /api/expenses/:groupId to list group expenses.
-[ ] [SETL-01] settlement-service (8092): Build GET /api/settlements/:groupId showing simplified "User A owes User B ₹X".
+[ ] [SETL-01] settlement-service (8092): Build GET /api/settlements/:groupId showing simplified "User A owes User B".
 [ ] [SETL-02] settlement-service (8092): Build POST /api/settlements/pay to mark a balance as settled.
-[ ] [UI-04]  Web UI: Add Expense form (Equal/Exact/%) and "Who Owes Whom" list with Settle button.
+[ ] [UI-04]  Web UI: Add Expense form and "Who Owes Whom" list with Settle button.
 
 --------------------------------------------------------------------------------
-PHASE 5: LOCATION & PINS
+LEVEL 7: LOCATION & PHOTOS (SIMPLE PINS & UPLOADS FIRST)
 --------------------------------------------------------------------------------
-[ ] [PIN-01] pin-location-service (8094): Check locationEnabled flag; build POST, GET, and DELETE /api/pins/:groupId for map pins.
-[ ] [LOC-01] live-location-service (8093): Build POST /api/live-location (lat, lng, durationMinutes) and DELETE /api/live-location (stop).
+[ ] [PIN-01] pin-location-service (8094): Check locationEnabled flag (8085); build POST, GET, DELETE /api/pins/:groupId.
+[ ] [LOC-01] live-location-service (8093): Build POST /api/live-location (lat, lng, durationMinutes) and DELETE /api/live-location.
 [ ] [LOC-02] live-location-service (8093): Build GET /api/live-location/:groupId returning active non-expired locations.
-[ ] [UI-05]  Web UI: Add map/location controls for Drop Pin, Share Live Location, and Stop Sharing.
-
---------------------------------------------------------------------------------
-PHASE 6: PHOTOS & ALBUMS
---------------------------------------------------------------------------------
-[ ] [IMG-01] image-upload-service (8095): Check photosEnabled flag and maxImageMB from rule-config-service before saving upload.
-[ ] [IMG-02] image-upload-service (8095): Save uploaded photo to a local /uploads folder and record metadata.
-[ ] [ALB-01] album-service (8096): Create small thumbnail versions and serve GET /api/album/:groupId.
+[ ] [UI-05]  Web UI: Add Drop Pin, Share Live Location, and Stop Sharing buttons.
+[ ] [IMG-01] image-upload-service (8095): Check photosEnabled (8085) & maxImageMB (8084) before saving upload.
+[ ] [IMG-02] image-upload-service (8095): Save uploaded photo locally in /uploads and store metadata.
+[ ] [ALB-01] album-service (8096): Create thumbnails and serve GET /api/album/:groupId.
 [ ] [ALB-02] album-service (8096): Build GET /api/album/download/:photoId to download original photos.
-[ ] [UI-06]  Web UI: Add Photo Album view with upload input, thumbnails, and download links.
+[ ] [UI-06]  Web UI: Add Photo Album view with upload, thumbnails, and download links.
 
 --------------------------------------------------------------------------------
-PHASE 7: GROUP CALLS & RINGING NOTIFICATIONS
+LEVEL 8: GROUP CALLS & NOTIFICATIONS
 --------------------------------------------------------------------------------
-[ ] [RNG-01] ring-notification-service (8098): Build a simple live alert feed (SSE/WebSocket or polling endpoint) for incoming calls/events.
-[ ] [CAL-01] call-room-service (8097): Check callsEnabled flag & maxCallUsers; build POST /api/calls/start, /join, and /leave.
-[ ] [CAL-02] call-room-service (8097): Trigger ring-notification-service (8098) when a call starts so group members get a ring alert.
+[ ] [RNG-01] ring-notification-service (8098): Build a simple alert feed (polling or SSE/WebSocket) for calls and event alerts.
+[ ] [RSV-02] rsvp-service (8090): Call ring-notification-service (8098) when sending event reminders.
+[ ] [CAL-01] call-room-service (8097): Check callsEnabled (8085) & maxCallUsers (8084); build POST /api/calls/start, /join, /leave.
+[ ] [CAL-02] call-room-service (8097): Trigger ring-notification-service (8098) when a call starts.
 [ ] [CAL-03] call-room-service (8097): Add basic audio/video room connection and mute toggle.
-[ ] [UI-07]  Web UI: Add Start Call button, incoming ring alert (Join/Decline), and Mute/Leave controls.
+[ ] [UI-07]  Web UI: Add Start Call, incoming ring alert (Join/Decline), and Mute/Leave controls.
 
 --------------------------------------------------------------------------------
-PHASE 8: END-TO-END INTEGRATION & DEMO POLISH
+LEVEL 9: END-TO-END INTEGRATION & DEMO
 --------------------------------------------------------------------------------
-[ ] [INT-01] Start active services locally and verify /health on every implemented port.
-[ ] [INT-02] Test cross-service HTTP calls end-to-end (rules, feature flags, invites, settlements, notifications).
-[ ] [INT-03] Rehearse full live demo with 2 browser sessions including a live Admin rule change blocking an action.
+[ ] [INT-01] Run start-local.py and verify GET /health returns 200 on gateway and every active service.
+[ ] [INT-02] Test cross-service calls end-to-end (rules, flags, invites, settlements, notifications).
+[ ] [INT-03] Rehearse full 2-browser demo including a live Admin rule change blocking the next user action.
