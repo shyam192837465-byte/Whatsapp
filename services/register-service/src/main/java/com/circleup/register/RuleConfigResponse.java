@@ -1,4 +1,4 @@
-package com.circleup.rule_config;
+package com.circleup.register;
 
 import lombok.Data;
 

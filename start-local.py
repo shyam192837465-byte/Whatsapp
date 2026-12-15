@@ -1,17 +1,24 @@
+import os
 import subprocess
 
-# Start register-service (port 8081) and gateway (port 8000).
-service = subprocess.Popen("mvnw.cmd spring-boot:run", cwd="services", shell=True)
-gateway = subprocess.Popen("node gateway/server.js", shell=True)
+service_dir = os.path.abspath(os.path.join("services", "register-service"))
+mvnw = os.path.join(service_dir, "mvnw.cmd" if os.name == "nt" else "mvnw")
 
-# Wait until you press Enter (or Ctrl+C).
+# Start register-service (port 8081) and gateway (port 8000) as separate processes.
+service = subprocess.Popen(
+    [mvnw, "spring-boot:run"],
+    cwd=service_dir,
+)
+gateway = subprocess.Popen(["node", "gateway/server.js"])
+
 try:
-    input("Open http://localhost:8000 once ready. Press Enter to stop.\n")
+    input("Servers starting! Press Enter (or Ctrl+C) to stop them...\n")
 except (KeyboardInterrupt, EOFError):
     pass
 
-# Stop both servers and their child processes.
-for p in (service, gateway):
-    subprocess.run(["taskkill", "/F", "/T", "/PID", str(p.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-
-print("Stopped!")
+if os.name == "nt":
+    subprocess.run(["taskkill", "/F", "/T", "/PID", str(service.pid)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+else:
+    service.terminate()
+gateway.terminate()
+print("Stopped all servers.")
