@@ -24,9 +24,9 @@ LEVEL 0: BASIC SETUP & HELLO WORLD (DONE!)
 LEVEL 1: POLISH YOUR FIRST SERVICE & GATEWAY (YOUR CURRENT STEP)
 --------------------------------------------------------------------------------
 [x] [REG-01] register-service (8081): Build POST /api/register (name, email, password, age, region) saved in H2 DB.
-[ ] [BAS-01] register-service (8081): Save normalizedEmail (lowercase) in RegisterController.java so duplicate checks always match.
-[ ] [BAS-02] gateway (8000): Add GET /health on gateway, return 404 JSON for unknown routes, and route by /api/* prefix.
-[ ] [BAS-03] register-service (8081): Add a simple GET /api/register/count (or list without passwords) to confirm saved users easily.
+[x] [BAS-01] register-service (8081): Save normalizedEmail (lowercase) in RegisterController.java so duplicate checks always match.
+[x] [BAS-02] gateway (8000): Add GET /health on gateway, return 404 JSON for unknown routes, and route by /api/* prefix.
+[o] [BAS-03] register-service (8081): Add a simple GET /api/register/count (or list without passwords) to confirm saved users easily.
 
 --------------------------------------------------------------------------------
 LEVEL 2: BASIC LOGIN & PROFILE (ONE SMALL SERVICE AT A TIME)
