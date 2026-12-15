@@ -1,4 +1,6 @@
-package com.circleup.register;
+package com.circleup.repository;
+
+import com.circleup.models.User;
 
 import java.util.Optional;
 

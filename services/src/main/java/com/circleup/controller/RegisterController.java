@@ -1,4 +1,4 @@
-package com.circleup.register;
+package com.circleup.controller;
 
 import java.util.Map;
 
@@ -14,6 +14,10 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
+
+import com.circleup.models.RegisterRequest;
+import com.circleup.models.User;
+import com.circleup.repository.UserRepository;
 
 import lombok.RequiredArgsConstructor;
 
