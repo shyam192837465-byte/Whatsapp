@@ -1,7 +1,7 @@
 import subprocess
 
 # Start register-service (port 8081) and gateway (port 8000).
-service = subprocess.Popen("mvnw.cmd spring-boot:run", cwd="services", shell=True)
+service = subprocess.Popen("mvnw.cmd spring-boot:run", cwd="services/register-service", shell=True)
 gateway = subprocess.Popen("node gateway/server.js", shell=True)
 
 # Wait until you press Enter (or Ctrl+C).
