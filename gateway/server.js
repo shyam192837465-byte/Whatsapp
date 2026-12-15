@@ -5,7 +5,14 @@ const port = 8000;
 const html = "web-ui/index.html";
 
 const server = http.createServer((req, res) => {
-  if (req.url == "/register") {
+
+  /*
+  if (req.url == "/api/register/count") {
+    res.setHeader("Content-Type", "application/json");
+    res.end(JSON.stringify({ count:  }));
+  }
+    */
+  if (req.url == "/api/register") {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync(html));
   }
