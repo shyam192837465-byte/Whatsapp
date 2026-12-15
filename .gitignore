@@ -1,5 +1,5 @@
 target/
 .idea/
 *.iml
-services/register-service/data/
-services/register-service/target/
+services/data/
+services/target/

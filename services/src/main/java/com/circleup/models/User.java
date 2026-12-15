@@ -1,4 +1,4 @@
-package com.circleup.register;
+package com.circleup.models;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

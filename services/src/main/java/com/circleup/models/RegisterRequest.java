@@ -1,4 +1,4 @@
-package com.circleup.register;
+package com.circleup.models;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
