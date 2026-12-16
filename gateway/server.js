@@ -12,7 +12,7 @@ const server = http.createServer((req, res) => {
     res.end(JSON.stringify({ count:  }));
   }
     */
-  if (req.url == "/api/register") {
+  if (req.url == "/api/register" || req.url == "/api/login") {
     res.setHeader("Content-Type", "text/html");
     res.end(fs.readFileSync(html));
   }

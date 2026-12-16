@@ -43,7 +43,7 @@ public class RegisterController {
 
         User user = User.builder()
                     .name(req.getName().trim())
-                    .email(req.getEmail().trim())
+                    .email(normalizedEmail)
                     .password(hashed)
                     .age(req.getAge())
                     .region(req.getRegion().trim())
