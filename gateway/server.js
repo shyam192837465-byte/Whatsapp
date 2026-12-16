@@ -1,33 +1,19 @@
-import http from "http";
-import fs from "fs";
+const http=require("http");
+const fs=require("fs");
+const express=require("express") 
+const app=express();
+const port=8000;
+const path=require("path")
+const html="web-ui/index.html";
 
-const port = 8000;
-const html = "web-ui/index.html";
-
-const server = http.createServer((req, res) => {
-
-  /*
-  if (req.url == "/api/register/count") {
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({ count:  }));
+app.get("/api/register",async (req,res)=>{
+  try{
+    const result=await fetch("http://localhost:8081/api/register");
+    const data=await  result.json();
+    res.status(result.status).json(data);
   }
-    */
-  if (req.url == "/api/register") {
-    res.setHeader("Content-Type", "text/html");
-    res.end(fs.readFileSync(html));
+  catch{
+    res.status(503).json({error:"port unavailabele"})
   }
-
-  else if (req.url == "/health") {
-    res.setHeader("Content-Type", "application/json")
-    res.end(JSON.stringify({ health: "full" }));
-  }
-
-  else {
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({ error: "error" }));
-  }
-
 })
-server.listen(port, () => {
-  console.log("gateway was running successfluuy");
-})
+app.listen(8000);

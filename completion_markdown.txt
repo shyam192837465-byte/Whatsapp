@@ -40,7 +40,7 @@ LEVEL 2: BASIC LOGIN & PROFILE (ONE SMALL SERVICE AT A TIME)
 LEVEL 3: DYNAMIC ADMIN RULES & FLAGS (NO RESTART NEEDED)
 --------------------------------------------------------------------------------
 [ ] [RUL-01] rule-config-service (8084): Build GET & PUT /api/rules (minGroupSize, maxGroupSize, minAge, maxAge, maxImageMB, maxCallUsers).
-[ ] [REG-02] register-service (8081): Call rule-config-service (8084) before saving to reject users outside minAge/maxAge.
+[ ] [REG-02] register-servicez (8081): Call rule-config-service (8084) before saving to reject users outside minAge/maxAge.
 [ ] [FLG-01] feature-flag-service (8085): Build GET & PUT /api/flags (locationEnabled, photosEnabled, expensesEnabled, callsEnabled, eventsEnabled).
 [ ] [REP-01] report-service (8086): Build POST /api/reports (submit report) and GET /api/reports (list/resolve reports).
 [ ] [UI-01B] Web UI + Gateway: Route ports 8084–8086 in gateway; add simple Admin Rules, Flags, and Reports controls in web-ui.

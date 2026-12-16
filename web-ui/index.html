@@ -50,13 +50,11 @@
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       result.textContent = "Registering...";
-
       // Read all 5 inputs by their "name" attribute automatically
       const user = Object.fromEntries(new FormData(form));
       user.age = Number(user.age);
-
       try {
-        const res = await fetch("http://localhost:8081/api/register", {
+        const res = await fetch("/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(user),
