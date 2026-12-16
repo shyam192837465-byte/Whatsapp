@@ -1,33 +1,29 @@
-import http from "http";
-import fs from "fs";
-
-const port = 8000;
-const html = "web-ui/index.html";
-
-const server = http.createServer((req, res) => {
-
-  /*
-  if (req.url == "/api/register/count") {
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({ count:  }));
-  }
-    */
-  if (req.url == "/api/register" || req.url == "/api/login") {
-    res.setHeader("Content-Type", "text/html");
-    res.end(fs.readFileSync(html));
-  }
-
-  else if (req.url == "/health") {
-    res.setHeader("Content-Type", "application/json")
-    res.end(JSON.stringify({ health: "full" }));
-  }
-
-  else {
-    res.setHeader("Content-Type", "application/json");
-    res.end(JSON.stringify({ error: "error" }));
-  }
-
+const express = require("express");
+const app = express();
+const path = require("path");
+app.use(require("cors")());
+app.use(express.json());//to access the req.body 
+app.get("/health", (req, res) => {
+  res.json({ "health": "full" });
 })
-server.listen(port, () => {
-  console.log("gateway was running successfluuy");
+app.get("/api/register", async (req, res) => {
+  res.sendFile(path.join(__dirname, "..", "web-ui", "index.html"))
 })
+app.post("/api/register", async (req, res) => {
+  try {
+    const result = await fetch("http://localhost:8081/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(req.body)
+    });
+    const data = await result.json();
+    res.status(result.status).json(data);
+  }
+  catch {
+    res.status(503).json({ error: "port unavailabele" })
+  }
+})
+
+app.listen(8000, () => {
+  console.log("Gateway started on port 8000")
+});

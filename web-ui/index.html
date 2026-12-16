@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Register & Login</title>
+  <title>Register</title>
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -41,57 +41,29 @@
     <button type="submit">Register</button>
   </form>
 
-  <h2>Login</h2>
-
-  <form id="loginForm">
-    <input name="email" type="email" placeholder="Email" required />
-    <input name="password" type="password" placeholder="Password" required />
-    <button type="submit">Login</button>
-  </form>
-
-  <pre id="result">Fill out a form and click Register or Login.</pre>
+  <pre id="result">Fill out the form and click Register.</pre>
 
   <script>
     const form = document.getElementById("registerForm");
-    const loginForm = document.getElementById("loginForm");
     const result = document.getElementById("result");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       result.textContent = "Registering...";
 
-      // Read all 5 inputs by their "name" attribute automatically
+      // Collect all 5 inputs by their "name" attribute
       const user = Object.fromEntries(new FormData(form));
       user.age = Number(user.age);
 
       try {
-        const res = await fetch("http://localhost:8081/api/register", {
+        const res = await fetch("http://localhost:8000/api/register", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(user),
         });
         result.textContent = "HTTP " + res.status + "\n" + await res.text();
       } catch {
-        result.textContent = "Error: Could not reach port 8081";
-      }
-    });
-
-    loginForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      result.textContent = "Logging in...";
-
-      // Read email and password by their "name" attribute automatically
-      const user = Object.fromEntries(new FormData(loginForm));
-
-      try {
-        const res = await fetch("http://localhost:8081/api/login", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(user),
-        });
-        result.textContent = "HTTP " + res.status + "\n" + await res.text();
-      } catch {
-        result.textContent = "Error: Could not reach port 8081";
+        result.textContent = "Error: Gateway (8000) is not running";
       }
     });
   </script>
