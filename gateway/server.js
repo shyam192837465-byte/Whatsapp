@@ -14,7 +14,7 @@ app.get("/api/login", async (req, res) => {
 })
 app.post("/api/register", async (req, res) => {
   try {
-    const result = await fetch("http://localhost:8081/api/register", {
+    const result = await fetch("http://localhost:8082/api/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body)
@@ -28,7 +28,7 @@ app.post("/api/register", async (req, res) => {
 })
 app.post("/api/login", async (req, res) => {
   try {
-    const result = await fetch("http://localhost:8081/api/login", {
+    const result = await fetch("http://localhost:8082/api/login", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(req.body)
@@ -40,7 +40,16 @@ app.post("/api/login", async (req, res) => {
     res.status(503).json({ error: "port unavailabele" })
   }
 })
-
+app.get("/api/login/verify",async(req,res)=>{
+  try{
+    const result=await fetch("http://localhost:8082/api/login/verify")
+    const data=result.json()
+    res.status(result.status).json(data)
+  }
+  catch{
+    res.status(result.status).json({error:"unavailable"})
+  }
+})
 app.listen(8000, () => {
   console.log("Gateway started on port 8000")
 });
