@@ -31,10 +31,10 @@ LEVEL 1: POLISH YOUR FIRST SERVICE & GATEWAY (YOUR CURRENT STEP)
 --------------------------------------------------------------------------------
 LEVEL 2: BASIC LOGIN & PROFILE (ONE SMALL SERVICE AT A TIME)
 --------------------------------------------------------------------------------
-[ ] [LOG-01] login-service (8082): Build GET /health and POST /api/login (check email & password, return simple token).
-[ ] [LOG-02] login-service (8082): Build GET /api/login/verify so other services can check if a token is valid.
-[ ] [PRF-01] profile-service (8083): Build GET /api/profile/me and PUT /api/profile/me to view/update name and region.
-[ ] [UI-01A] Web UI + Gateway: Route /api/login (8082) and /api/profile (8083) in gateway; add Login & Profile tabs in web-ui.
+[x] [LOG-01] login-service (8082): Build GET /health and POST /api/login (check email & password, return simple token).
+[x] [LOG-02] login-service (8082): Build GET /api/login/verify so other services can check if a token is valid.
+[x] [PRF-01] profile-service (8083): Build GET /api/profile/me and PUT /api/profile/me to view/update name and region.
+[x] [UI-01A] Web UI + Gateway: Route /api/login (8082) and /api/profile (8083) in gateway; add Login & Profile tabs in web-ui.
 
 --------------------------------------------------------------------------------
 LEVEL 3: DYNAMIC ADMIN RULES & FLAGS (NO RESTART NEEDED)
