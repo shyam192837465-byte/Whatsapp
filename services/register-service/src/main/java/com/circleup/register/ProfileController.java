@@ -3,6 +3,8 @@ package com.circleup.register;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
 import javax.swing.text.html.Option;
@@ -11,17 +13,22 @@ import javax.swing.text.html.Option;
 @RequestMapping("/api/profile")
 @RequiredArgsConstructor
 public class ProfileController {
+
     private final UserRepository userRepository;
     private final ProfileServices profileServices;
-    @GetMapping("/{id}")
-        public ResponseEntity<User> viewProfile(@PathVariable Long id)
+    @GetMapping("")
+        public ResponseEntity<User> viewProfile()
         {
+            Authentication authentication=SecurityContextHolder.getContext().getAuthentication();
+            Long id = Long.parseLong(authentication.getPrincipal().toString());
             return new ResponseEntity<>(profileServices.getUserById(id), HttpStatus.OK);
         }
 
-    @PatchMapping ("/me/{id}")
-        public ResponseEntity<User> viewProfile(@PathVariable Long id,@RequestBody RegisterRequest registerRequest)
+    @PatchMapping ("/me")
+        public ResponseEntity<User> viewProfile(@RequestBody RegisterRequest registerRequest)
         {
+            Authentication authentication=SecurityContextHolder.getContext().getAuthentication();
+            Long id = Long.parseLong(authentication.getPrincipal().toString());
             User user=profileServices.getUserById(id);
             if (registerRequest.getName() != null)
                 user.setName(registerRequest.getName());

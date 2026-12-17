@@ -13,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 
 
 
-
 @RestController
 @RequiredArgsConstructor
 @CrossOrigin(origins = "*")
@@ -48,7 +47,7 @@ public class LoginController {
         return ResponseEntity.ok(Map.of(
                 "message", "Login successful",
                 "id", dbUser.getId(),
-                "name", dbUser.getName(),
+                "name" , dbUser.getName(),
                 "email", dbUser.getEmail(),
                 "token",token
         ));

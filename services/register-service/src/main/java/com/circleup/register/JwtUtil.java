@@ -45,6 +45,7 @@ public class JwtUtil{
                 .getPayload()
                 .getSubject();
     }
+
     public boolean validateToken(String token){
         try{
             String tokenval=extractUserId(token);
