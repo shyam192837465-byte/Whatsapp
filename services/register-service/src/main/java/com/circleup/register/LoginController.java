@@ -53,27 +53,6 @@ public class LoginController {
                 "token",token
         ));
     }
-    @GetMapping("/api/login/verify")
-    public ResponseEntity<String> verifyToken(@RequestHeader(value = "Authorization") String auth) {
-        if(auth==null){
-            return ResponseEntity.status(401).body("Token is missing");
-        }
-        else if(!auth.startsWith("Bearer ")){
-            return ResponseEntity.status(401).body("Invalid fromat");
-        }
-        else {
-            String token = auth.substring(7);
-            if (token.isBlank()) {
-                return ResponseEntity.status(401).body("Token cannot be null");
-            }
 
-            if (!jwtUtil.validateToken(token)) {
-                return ResponseEntity.status(401).body("Invalid or expired token");
-            }
-
-            return ResponseEntity.ok("Token is valid");
-        }
-
-    }
 
 }
